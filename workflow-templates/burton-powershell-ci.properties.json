@@ -1,0 +1,7 @@
+{
+  "name": "Burton PowerShell CI (advisory)",
+  "description": "PSScriptAnalyzer and Pester. Both jobs start non-blocking, and Pester skips cleanly when there are no tests.",
+  "iconName": "octicon-terminal",
+  "categories": ["PowerShell"],
+  "filePatterns": ["^.+\\.ps1$", "^.+\\.psm1$"]
+}

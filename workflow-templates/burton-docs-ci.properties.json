@@ -1,0 +1,7 @@
+{
+  "name": "Burton docs CI (advisory)",
+  "description": "markdownlint on tracked markdown files with a pinned version. Starts non-blocking.",
+  "iconName": "octicon-book",
+  "categories": ["Documentation"],
+  "filePatterns": ["^.+\\.md$"]
+}
