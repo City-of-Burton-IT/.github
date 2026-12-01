@@ -1,0 +1,56 @@
+name: Planned change
+description: A scheduled change to a production system that needs a plan, a window and a backout.
+title: "[change] "
+labels: ["infra", "needs-triage"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes
+      description: The exact change, in plain words.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why now
+      description: The reason, the deadline if there is one, and what happens if it waits.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Who and what is affected
+      description: Users, services, expected downtime, anyone who must be told first.
+    validations:
+      required: true
+  - type: input
+    id: window
+    attributes:
+      label: Change window
+      description: Date and time, or "any time" for no-impact work.
+    validations:
+      required: true
+  - type: textarea
+    id: precheck
+    attributes:
+      label: Pre-checks
+      description: Read-only checks to run before the change, and a backup, snapshot or checkpoint where one applies.
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: backout
+    attributes:
+      label: Backout plan
+      description: The exact steps to undo the change, and the point after which backing out is no longer possible.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How success is verified
+      description: Post-change checks, with the expected result of each.
+      placeholder: "- [ ] ..."
+    validations:
+      required: true

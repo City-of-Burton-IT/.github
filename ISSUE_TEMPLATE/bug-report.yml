@@ -1,0 +1,34 @@
+name: Bug or regression
+description: Something that used to work, or should work, and does not.
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw, including the exact error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Steps, or the command and the inputs. Say if it happens every time.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Machine, version or commit, and anything that changed recently.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or output
+      description: Paste relevant output. Remove any secrets first.
+      render: text

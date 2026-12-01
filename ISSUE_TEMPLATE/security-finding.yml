@@ -1,0 +1,54 @@
+name: Security finding
+description: Record a security weakness, exposure or hardening gap that needs a fix or a decision.
+title: "[security] "
+labels: ["security", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the finding. Do not paste passwords, keys, tokens or full connection strings into this issue. Say where the secret lives and rotate it instead.
+  - type: textarea
+    id: finding
+    attributes:
+      label: What was found
+      description: One or two sentences. What is exposed or misconfigured, and where.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: How you know. Commands run, log lines, scan result ids, file paths (no secret values).
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+        - Informational
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected systems
+      description: Hosts, services, accounts or repos.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix or decision needed
+      description: What would close this, and whether it needs a change window or an owner decision.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Checks
+      options:
+        - label: I did not include any secret values in this issue.
+          required: true
