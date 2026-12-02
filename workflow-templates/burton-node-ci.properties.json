@@ -1,0 +1,7 @@
+{
+  "name": "Burton Node CI (advisory)",
+  "description": "tsc type check and eslint. Both steps start non-blocking.",
+  "iconName": "octicon-gear",
+  "categories": ["JavaScript", "TypeScript"],
+  "filePatterns": ["^package\\.json$"]
+}

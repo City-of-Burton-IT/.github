@@ -1,0 +1,56 @@
+# PowerShell CI, advisory first: PSScriptAnalyzer plus Pester. CI runs PowerShell 7,
+# while production scripts may target Windows PowerShell 5.1, so a green run does not
+# prove 5.1 compatibility. Run the parse check on 5.1 before deploying. Delete a job's
+# continue-on-error line to make it blocking once it has been seen green.
+name: CI
+
+on:
+  pull_request:
+    branches: [ $default-branch ]
+  push:
+    branches: [ $default-branch ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
+
+jobs:
+  pssa:
+    name: Lint - PSScriptAnalyzer (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser -ErrorAction Stop
+      - name: Analyze
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $issues = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning,Error
+          $issues | Format-Table -AutoSize
+          Write-Host ("PSScriptAnalyzer: {0} issue(s)" -f @($issues).Count)
+
+  pester:
+    name: Tests - Pester (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -Force -Scope CurrentUser -ErrorAction Stop
+      - name: Invoke Pester
+        shell: pwsh
+        continue-on-error: true
+        # A branch with no test files is not a failure: skip instead of erroring.
+        run: |
+          $tests = Get-ChildItem -Recurse -Filter '*.Tests.ps1' -ErrorAction SilentlyContinue
+          if (-not $tests) { Write-Host 'no Pester tests on this branch; skipping'; exit 0 }
+          Invoke-Pester -Path $tests.FullName -CI

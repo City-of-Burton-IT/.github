@@ -1,0 +1,50 @@
+# Python CI, advisory first: ruff lint plus pytest. Both jobs are non-blocking until
+# they have been seen green on this repo. To make a job blocking, delete its
+# continue-on-error line. When you add a coverage gate, set it at or below the
+# currently measured coverage, never above it.
+name: CI
+
+on:
+  pull_request:
+    branches: [ $default-branch ]
+  push:
+    branches: [ $default-branch ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
+
+jobs:
+  ruff:
+    name: Lint - ruff (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ruff
+        run: pip install ruff
+      - name: ruff check
+        continue-on-error: true
+        run: ruff check .
+
+  pytest:
+    name: Tests - pytest (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-cov
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: pytest
+        continue-on-error: true
+        # --cov-fail-under=0 until the threshold is ratcheted to the measured value.
+        run: pytest --cov --cov-report=term-missing --cov-fail-under=0

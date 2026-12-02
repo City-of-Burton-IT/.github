@@ -1,0 +1,7 @@
+{
+  "name": "Burton Python CI (advisory)",
+  "description": "ruff lint and pytest with coverage. Both jobs start non-blocking.",
+  "iconName": "octicon-beaker",
+  "categories": ["Python"],
+  "filePatterns": ["^.+\\.py$", "^requirements\\.txt$"]
+}
